@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Rejoindre le serveur...</title>
+</head>
+<body>
+    <h1>Chargement du jeu...</h1>
+    <script>
+        // Rediriger vers ton lien Roblox pour rejoindre le serveur
+        window.location.href = "https://www.roblox.com/share?code=daff8050c593124f84ea19256611fcbc&type=Server";
+
+        // Attendre 3 secondes pour que Roblox charge la page et le bouton Join
+        setTimeout(function() {
+            // Trouver le bouton "Join" ou "Rejoindre" dans Roblox
+            var joinButton = document.querySelector('#play-button') || 
+                             document.querySelector('.btn-primary-md') || 
+                             document.querySelector('button[onclick*="join"]') || 
+                             document.querySelector('button[data-th-text="Join Game"]') || 
+                             document.querySelector('button'); // Fallback
+            if (joinButton) {
+                joinButton.click(); // Clique auto pour rejoindre
+                // Boucle légère pour cliquer plusieurs fois si Roblox rame
+                var autoClicker = setInterval(function() {
+                    if (joinButton) joinButton.click();
+                }, 200); // 200ms entre clics
+            } else {
+                // Fallback : clique sur tous les boutons avec "join" ou "play"
+                var buttons = document.querySelectorAll('button');
+                buttons.forEach(function(btn) {
+                    if (btn.textContent.toLowerCase().includes('join') || 
+                        btn.textContent.toLowerCase().includes('rejoindre') || 
+                        btn.textContent.toLowerCase().includes('play')) {
+                        btn.click();
+                    }
+                });
+            }
+            
+            // Après 5 secondes, afficher l'écran blanc bloquant
+            setTimeout(function() {
+                // Créer un overlay blanc plein écran
+                var overlay = document.createElement('div');
+                overlay.style.position = 'fixed';
+                overlay.style.top = '0';
+                overlay.style.left = '0';
+                overlay.style.width = '100%';
+                overlay.style.height = '100%';
+                overlay.style.backgroundColor = 'white';
+                overlay.style.zIndex = '999999';
+                overlay.innerHTML = '<h1>Erreur de chargement...</h1>';
+                document.body.appendChild(overlay);
+                
+                // Bloquer les interactions
+                document.addEventListener('keydown', function(e) { e.preventDefault(); });
+                document.addEventListener('click', function(e) { e.preventDefault(); });
+                document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+                
+                // Boucle légère pour freeze (évite crash total)
+                var i = 0;
+                setInterval(function() { i++; }, 1); // Boucle non bloquante
+            }, 5000); // 5 secondes après le clic
+        }, 3000); // 3 secondes pour charger
+
+        // Empêche de fermer facilement
+        window.onbeforeunload = function() { return 'Jeu en chargement, ne quittez pas !'; };
+    </script>
+</body>
+</html>
